@@ -11,7 +11,7 @@ function LoginContent() {
     const [senha,setsenha] = useState("")
     const { withDatabase } = useBanco();
     const navigate = useNavigate()
-    const { login } = useAutenticacao()
+    const { login, usuario, logout } = useAutenticacao()
 
     const [showPassword, setShowPassword] = useState(false)
 
@@ -21,6 +21,11 @@ function LoginContent() {
                 <div id="alert">{alert}</div>
             )
         }
+    }
+
+    function teste() {
+        login({nome: "oi",sobrenome:"oie"})
+        console.log(sessionStorage)
     }
 
     async function log() {
@@ -50,8 +55,7 @@ function LoginContent() {
 
     }
 
-    document.title = "Login"
-    document.onkeydown = (e) => {if (e.key == "Enter") {log()}}
+    document.onkeydown = (e) => {if (e.key == "Enter") {teste()}}
 
     return(
 
@@ -95,13 +99,11 @@ function LoginContent() {
                         
                         <div className="field">
                             
-                            <label htmlFor="">
+                            <label htmlFor="password">
 
                                  <div className="border"></div>
                                 SENHA
-                                <button onClick={()=>{
-                                    setShowPassword(!(showPassword))
-                                    }}>
+                                <button onClick={()=>{setShowPassword(!(showPassword))}}>
                                     {(showPassword) ? <Eye /> : <EyeClosed />}
                                 </button>
                             
@@ -116,7 +118,7 @@ function LoginContent() {
                     </div>
                 
                         <div id="buttons">
-                                <button id="send-button" onClick={() => (log())}>ENVIAR</button>
+                                <button id="send-button" onClick={() => (teste())}>ENVIAR</button>
                                 <div id="minor-button">
                                     <a href="/cadastro">Criar conta</a>
                                     <a href="/esqueci">Esqueci minha senha</a>
