@@ -3,14 +3,26 @@ import { createContext, useContext, useState } from 'react'
 const AutenticacaoContext = createContext(null)
 
 export function AutenticacaoProvider({ children }) {
-  const [usuario, setUsuario] = useState(null)
+
+  function usuario() {
+    return sessionStorage.getItem("user") | null
+  }
 
   function login(dadosUsuario) {
-    setUsuario(dadosUsuario)
+
+    if (!(typeof dadosUsuario === "object")) {
+      console.error("Enviar dados em um objeto.")
+      return
+    }
+
+    for (const [nome, valor] of Object.entries(dadosUsuario)) {
+      sessionStorage.setItem(nome,valor)
+    }
+
   }
 
   function logout() {
-    setUsuario(null)
+    sessionStorage.removeItem("user")
   }
 
   return (

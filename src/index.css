@@ -4,8 +4,8 @@
     --texto: #252627;
     --destaque-escuro: #1A3967;
     --destaque-escuro-brilho: #385F9A;
-    --destaque-claro: #90C2E7;
-    --destaque-claro-sombra: #4B94CA;
+    --destaque-claro: #bfddf4;
+    --destaque-claro-sombra: #4d88b5;
     --destaque-nitido: #AE0311;
     --dark-gradient: linear-gradient(to bottom, var(--destaque-escuro-brilho) 40%, var(--destaque-escuro) 100%);
     --bright-gradient: linear-gradient(to bottom, var(--destaque-claro) 0%, var(--destaque-claro-sombra) 100%);
@@ -315,13 +315,10 @@ html, body, #root {
             justify-content: end;
             background: var(--bright-gradient);
             flex: 1;
-            margin: 10%;
-            margin-top: 0%;
-            border: 3px solid var(--destaque-escuro);
+            margin-inline: 10%;
+            border-inline: 3px solid var(--destaque-escuro);
             padding: 2%;
             padding-inline: 0%;
-            border-top: none;
-            border-radius: 0px 0px 10px 10px;
             box-shadow: 0px 0px 6px 3px var(--destaque-claro) inset, 0px 0px 5px 3px var(--destaque-escuro);
 
             #alert {
