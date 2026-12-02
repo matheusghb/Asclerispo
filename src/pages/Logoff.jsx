@@ -1,10 +1,8 @@
-
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAutenticacao } from '../context/AutenticacaoContext'
+import { logout } from '../context/AutenticacaoContext'
 
 function Logoff() {
-    const { logout } = useAutenticacao()
     const navigate = useNavigate()
 
     useEffect(() => {

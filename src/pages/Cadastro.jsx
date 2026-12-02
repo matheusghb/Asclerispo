@@ -1,12 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAutenticacao } from '../context/AutenticacaoContext'
 import GrandeTitulo from "../components/grandetitulo"
-import Banco, { useBanco } from '../components/banco'
+import { useBanco } from '../components/banco'
 
-function CadastroContent() {
-    const { login } = useAutenticacao()
-    const navigate = useNavigate()
+export default function Cadastro() {
 
     const [nome, setNome] = useState('')
     const [sobrenome, setSobrenome] = useState('')
@@ -60,8 +57,10 @@ function CadastroContent() {
         if (erros.length == 0) {
             await withDatabase( async (db) => {
                 await db.sql(`INSERT INTO User (email, senha, nome, sobrenome, comentario, idade, atividade, imunidade, admin) VALUES ("${email}","${senha}","${nome}","${sobrenome}","${comentario}",${idade},${atividade},${imunidade},${admin})`)
-                console.log("Enviado com sucesso")
             })
+
+            useNavigate("/")
+
         }
     }
 
@@ -151,14 +150,4 @@ function CadastroContent() {
 
         </div>
     )
-}
-
-export default function Cadastro() {
-    
-    return (
-        <Banco>
-            <CadastroContent/>
-        </Banco>        
-    )
-
 }

@@ -1,18 +1,19 @@
 import { Navigate } from 'react-router-dom'
-import { useAutenticacao } from '../context/AutenticacaoContext'
+import { Outlet } from 'react-router-dom'
+import { usuario } from '../context/AutenticacaoContext'
 
-function RotaPrivada({ children, tipoPermitido }) {
-  const { usuario } = useAutenticacao()
+function RotaPrivada({ children, restrito = false }) {
+  const user = usuario()
 
-  if (!usuario) {
+  if (!user) {
     return <Navigate to="/" replace />
   }
 
-  if (tipoPermitido && usuario.tipo !== tipoPermitido) {
-    return <Navigate to="/landing" replace />
+  if (restrito && !(restrito && user.admin)) {
+    return <Navigate to="/" replace />
   }
 
-  return children
+  return <Outlet/>
 }
 
 export default RotaPrivada
