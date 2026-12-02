@@ -1,15 +1,14 @@
 import Medic from "../assets/healthcare.jpg"
 import { useState } from "react"
 import { Eye, EyeClosed, GraphStar } from 'lucide-react'
-import Banco, { useBanco } from '../components/banco'
+import { withDatabase } from "../components/bancoService"
 import { useNavigate } from "react-router-dom"
 import {loginfo} from '../context/AutenticacaoContext'
 
-function LoginContent() {
+export default function Login() {
     const [alert, setalert] = useState("")
     const [email,setemail] = useState("")
     const [senha,setsenha] = useState("")
-    const { withDatabase } = useBanco();
     const navigate = useNavigate()
 
     const [showPassword, setShowPassword] = useState(false)
@@ -35,16 +34,16 @@ function LoginContent() {
             return login[0]
         })
 
-        if (data.length < 1) {
+        if (!data) {
             return (
                 setalert("E-mail ou senha não foram encontrados.")
             )
         }
 
-        loginfo({nome: data.nome,sobrenome: data.sobrenome,admin: (data.admin > 0) ? true : false})
+        loginfo({nome: data.nome,sobrenome: data.sobrenome,admin: (data.admin > 0) ? true : false, id: data.id})
 
         return (
-            navigate("/telainicial")
+            navigate("/asclerispo")
         )
 
     }
@@ -123,16 +122,6 @@ function LoginContent() {
             </div>
         </div>
 
-    )
-
-}
-
-export default function Login() {
-
-    return (
-        <Banco>
-            <LoginContent></LoginContent>
-        </Banco>        
     )
 
 }

@@ -4,7 +4,7 @@ function usuario() {
       return false
     }
 
-    return {nome: (sessionStorage.getItem("nome")), sobrenome: (sessionStorage.getItem("sobrenome")), admin: ((sessionStorage.getItem("admin"))==="true") ? true : false}
+    return {nome: (sessionStorage.getItem("nome")), sobrenome: (sessionStorage.getItem("sobrenome")), admin: ((sessionStorage.getItem("admin"))==="true") ? true : false, id: sessionStorage.getItem("id")}
 
   }
 
@@ -18,6 +18,7 @@ function loginfo(dadosUsuario) {
     sessionStorage.setItem("nome",dadosUsuario.nome)
     sessionStorage.setItem("sobrenome",dadosUsuario.sobrenome)
     sessionStorage.setItem("admin",dadosUsuario.admin)
+    sessionStorage.setItem("id",dadosUsuario.id)
 
   }
 

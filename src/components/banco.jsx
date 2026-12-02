@@ -1,9 +1,7 @@
-import { createContext, useCallback, useContext, useMemo } from 'react';
-import { Database } from '@sqlitecloud/drivers';
+import { createContext, useContext, useMemo } from 'react';
+import { withDatabase } from './bancoService';
 
 const BancoContext = createContext(null);
-const DATABASE_URL =
-  'sqlitecloud://cuimtudrok.g4.sqlite.cloud:8860/asclerispo.sqlite?apikey=a5aa6cQEt8csexbp4Rpz98PYb1YMhauwPT5c3uaUYQk';
 
 export function useBanco() {
   const banco = useContext(BancoContext);
@@ -25,17 +23,7 @@ export function useBanco() {
  */
 
 export default function Banco({ children }) {
-  const withDatabase = useCallback(async (operation) => {
-    const db = new Database(DATABASE_URL);
-
-    try {
-      return await operation(db);
-    } finally {
-      db.close();
-    }
-  }, []);
-
-  const value = useMemo(() => ({ withDatabase }), [withDatabase]);
+  const value = useMemo(() => ({ withDatabase }), []);
 
   return <BancoContext.Provider value={value}>{children}</BancoContext.Provider>;
 } // Compartilha o acesso ao banco de dados e fecha cada conexao apos a operacao.

@@ -1,5 +1,6 @@
 import { Navigate } from 'react-router-dom'
-import {usuario} from '../context/AutenticacaoContext'
+import { Outlet } from 'react-router-dom'
+import { usuario } from '../context/AutenticacaoContext'
 
 function RotaPrivada({ children, restrito = false }) {
   const user = usuario()
@@ -12,7 +13,7 @@ function RotaPrivada({ children, restrito = false }) {
     return <Navigate to="/" replace />
   }
 
-  return children
+  return <Outlet/>
 }
 
 export default RotaPrivada

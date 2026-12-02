@@ -1,13 +1,18 @@
 import { GraphStar } from 'lucide-react'
+import { Outlet } from 'react-router-dom'
+import Banco from './banco'
 
 function Header() {
 
     return(
 
-        <div className="header">
-            <h1>Asclerispo</h1>
-            <GraphStar></GraphStar>
-        </div>
+        <Banco>
+            <div className="header">
+                <h1>Asclerispo</h1>
+                <GraphStar></GraphStar>
+            </div>    
+            <Outlet/>             
+        </Banco>
 
     )
 

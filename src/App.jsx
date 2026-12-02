@@ -8,21 +8,24 @@ import Login from './pages/Login'
 import NotFound from './pages/NotFound.jsx'
 import RotaPrivada from './components/RotaPrivada'
 import Header from './components/header'
+import Banco from './components/banco.jsx'
 
 function App() {
   return (
-     <BrowserRouter>
-          <Header/>
-           <Routes>
-            <Route path="/" element={<Login />} />
-            <Route path="/Cadastro" element={<Cadastro/>}/>
-            <Route path="/admin"element={ <RotaPrivada restrito={true}> <Admin /> </RotaPrivada> }/>
-            <Route path="/esqueci" element={<Esqueci />} />
-            <Route path="/telainicial" element={<RotaPrivada> <Telainicial /> </RotaPrivada>} />
-            <Route path="/logoff" element={<Logoff />} />
-            <Route path="*" element={<NotFound/>}/>
-           </Routes>
-     </BrowserRouter>
+    <Banco>
+      <BrowserRouter>
+            <Header/>
+            <Routes>
+              <Route path="/" element={<Login />} />
+              <Route path="/Cadastro" element={<Cadastro/>}/>
+              <Route path="/admin"element={ <RotaPrivada restrito={true}> <Admin /> </RotaPrivada> }/>
+              <Route path="/esqueci" element={<Esqueci />} />
+              <Route path="/telainicial" element={<RotaPrivada> <Telainicial /> </RotaPrivada>} />
+              <Route path="/logoff" element={<Logoff />} />
+              <Route path="*" element={<NotFound/>}/>
+            </Routes>
+      </BrowserRouter>      
+    </Banco>
   )
 }
 

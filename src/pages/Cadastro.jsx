@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import GrandeTitulo from "../components/grandetitulo"
-import Banco, { useBanco } from '../components/banco'
+import { useBanco } from '../components/banco'
 
-function CadastroContent() {
+export default function Cadastro() {
 
     const [nome, setNome] = useState('')
     const [sobrenome, setSobrenome] = useState('')
@@ -150,14 +150,4 @@ function CadastroContent() {
 
         </div>
     )
-}
-
-export default function Cadastro() {
-    
-    return (
-        <Banco>
-            <CadastroContent/>
-        </Banco>        
-    )
-
 }
