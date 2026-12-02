@@ -3,7 +3,7 @@ import { useState } from "react"
 import { Eye, EyeClosed, GraphStar } from 'lucide-react'
 import Banco, { useBanco } from '../components/banco'
 import { useNavigate } from "react-router-dom"
-import { useAutenticacao } from "../context/AutenticacaoContext"
+import {loginfo} from '../context/AutenticacaoContext'
 
 function LoginContent() {
     const [alert, setalert] = useState("")
@@ -11,7 +11,6 @@ function LoginContent() {
     const [senha,setsenha] = useState("")
     const { withDatabase } = useBanco();
     const navigate = useNavigate()
-    const { login, usuario, logout } = useAutenticacao()
 
     const [showPassword, setShowPassword] = useState(false)
 
@@ -23,11 +22,6 @@ function LoginContent() {
         }
     }
 
-    function teste() {
-        login({nome: "oi",sobrenome:"oie"})
-        console.log(sessionStorage)
-    }
-
     async function log() {
 
         if (email.length == 0 || senha.length == 0) {
@@ -36,18 +30,18 @@ function LoginContent() {
             )
         } 
 
-        const logInfo = await withDatabase(async (db) => {
+        const data = await withDatabase(async (db) => {
             const login = await db.sql(`SELECT * FROM User WHERE email = "${email}" AND senha = "${senha}";`)
-            return login
+            return login[0]
         })
 
-        if (logInfo.length < 1) {
+        if (data.length < 1) {
             return (
                 setalert("E-mail ou senha não foram encontrados.")
             )
         }
 
-        login(logInfo)
+        loginfo({nome: data.nome,sobrenome: data.sobrenome,admin: (data.admin > 0) ? true : false})
 
         return (
             navigate("/telainicial")
@@ -55,7 +49,7 @@ function LoginContent() {
 
     }
 
-    document.onkeydown = (e) => {if (e.key == "Enter") {teste()}}
+    document.onkeydown = (e) => {if (e.key == "Enter") {log()}}
 
     return(
 
@@ -118,7 +112,7 @@ function LoginContent() {
                     </div>
                 
                         <div id="buttons">
-                                <button id="send-button" onClick={() => (teste())}>ENVIAR</button>
+                                <button id="send-button" onClick={() => (log())}>ENVIAR</button>
                                 <div id="minor-button">
                                     <a href="/cadastro">Criar conta</a>
                                     <a href="/esqueci">Esqueci minha senha</a>

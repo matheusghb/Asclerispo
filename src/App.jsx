@@ -6,13 +6,11 @@ import Telainicial from './pages/Telainicial.jsx'
 import Logoff from './pages/Logoff'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound.jsx'
-import { AutenticacaoProvider } from './context/AutenticacaoContext'
 import RotaPrivada from './components/RotaPrivada'
 import Header from './components/header'
 
 function App() {
   return (
-    <AutenticacaoProvider>
      <BrowserRouter>
           <Header/>
            <Routes>
@@ -25,7 +23,6 @@ function App() {
             <Route path="*" element={<NotFound/>}/>
            </Routes>
      </BrowserRouter>
-    </AutenticacaoProvider> 
   )
 }
 

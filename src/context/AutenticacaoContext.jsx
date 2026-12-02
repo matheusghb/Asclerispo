@@ -1,37 +1,28 @@
-import { createContext, useContext, useState } from 'react'
+function usuario() {
 
-const AutenticacaoContext = createContext(null)
+    if (!(sessionStorage.getItem("nome"))) {
+      return false
+    }
 
-export function AutenticacaoProvider({ children }) {
+    return {nome: (sessionStorage.getItem("nome")), sobrenome: (sessionStorage.getItem("sobrenome")), admin: ((sessionStorage.getItem("admin"))==="true") ? true : false}
 
-  function usuario() {
-    return sessionStorage.getItem("user") | null
   }
 
-  function login(dadosUsuario) {
+function loginfo(dadosUsuario) {
 
     if (!(typeof dadosUsuario === "object")) {
       console.error("Enviar dados em um objeto.")
       return
     }
 
-    for (const [nome, valor] of Object.entries(dadosUsuario)) {
-      sessionStorage.setItem(nome,valor)
-    }
+    sessionStorage.setItem("nome",dadosUsuario.nome)
+    sessionStorage.setItem("sobrenome",dadosUsuario.sobrenome)
+    sessionStorage.setItem("admin",dadosUsuario.admin)
 
   }
 
-  function logout() {
-    sessionStorage.removeItem("user")
-  }
-
-  return (
-    <AutenticacaoContext.Provider value={{ usuario, login, logout }}>
-      {children}
-    </AutenticacaoContext.Provider>
-  )
+function logout() {
+    sessionStorage.clear()
 }
 
-export function useAutenticacao() {
-  return useContext(AutenticacaoContext)
-}
+export { logout, loginfo, usuario }
