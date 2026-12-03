@@ -19,39 +19,39 @@ export const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                element: <Login/>,
+                element: <Login />,
             },
             {
                 path: "/cadastro",
-                element: <Cadastro/>
+                element: <Cadastro />
             },
             {
-                path:"/esqueci",
-                element: <Esqueci/>
+                path: "/esqueci",
+                element: <Esqueci />
             },
             {
-                element: <RotaPrivada/>,
+                element: <RotaPrivada />,
                 children: [
                     {
-                        path:"/admin",
-                        element: <Admin/>
+                        path: "/admin",
+                        element: <Admin />
                     },
                     {
-                        element:<Userheader/>,
-                        path:"/asclerispo",
+                        element: <Userheader />,
+                        path: "/asclerispo",
                         children: [
                             {
                                 index: true,
-                                element: <Telainicial/>
+                                element: <Telainicial />
                             },
                             {
                                 path: "perfil/:perfilId",
-                                element: <Perfil/>,
+                                element: <Perfil />,
                                 loader: async ({ params }) => {
                                     return withDatabase(async (db) => {
                                         const res = await db.sql(`SELECT * FROM User WHERE id = ${params.perfilId}`);
                                         if (res.length === 0) {
-                                            throw new Response("Not found", {status: 404})
+                                            throw new Response("Not found", { status: 404 })
                                         }
                                         return res[0]
                                     })
@@ -59,24 +59,36 @@ export const router = createBrowserRouter([
                             },
                             {
                                 path: "post/:postId",
-                                element:<Post/>,
-                                loader: async({param}) => {
+                                element: <Post />,
+
+                                loader: async ({ params }) => {
                                     return withDatabase(async (db) => {
-                                        const res = await db.sql(`SELECT * FROM Post WHERE id = ${params.postId}`);
+                                        const res = await db.sql`
+                                         SELECT
+                                           Post.*,
+                                           User.nome,
+                                           User.sobrenome
+                                         FROM Post
+                                         LEFT JOIN User ON Post.userId = User.id
+                                         WHERE Post.id = ${params.postId};
+                                         `;
+
                                         if (res.length === 0) {
-                                            throw new Response("Not found", {status: 404})
+                                            throw new Response("Not found", { status: 404 });
                                         }
-                                        return res[0]
-                                    })
+
+                                        return res[0];
+                                    });
                                 }
+
                             },
                             {
                                 path: "criarpost",
-                                element: <Criarpost/>
+                                element: <Criarpost />
                             },
                             {
                                 path: "logoff",
-                                element: <Logoff/>
+                                element: <Logoff />
                             }
                         ]
                     }
