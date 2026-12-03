@@ -12,15 +12,15 @@ function Telainicial() {
     async function buscarPosts() {
       try {
         const dados = await withDatabase(async (db) => {
-         return await db.sql`
+          return await db.sql`
             SELECT
               Post.*,
               User.nome,
               User.sobrenome
-           FROM Post
-           LEFT JOIN User ON Post.userId = User.id
-           ORDER BY Post.id DESC;
-           `;
+            FROM Post
+            LEFT JOIN User ON Post.userId = User.id
+            ORDER BY Post.id DESC;
+          `;
         });
 
         setPosts(dados);
@@ -34,6 +34,18 @@ function Telainicial() {
 
     buscarPosts();
   }, []);
+
+  function nomeTipo(tipo) {
+    switch (tipo) {
+      case 'questao':
+        return 'Questão';
+      case 'anuncio':
+        return 'Anúncio';
+      case 'comentario':
+      default:
+        return 'Comentário';
+    }
+  }
 
   return (
     <main>
@@ -54,12 +66,17 @@ function Telainicial() {
       <section>
         {posts.map((post) => (
           <article key={post.id}>
+            <small>{nomeTipo(post.tipo)}</small>
+
             <h2>{post.titulo}</h2>
+
             <p>{post.conteudo}</p>
+
             <small>
-            Publicado por: {post.nome || 'Usuário desconhecido'}
-            {post.sobrenome ? ` ${post.sobrenome}` : ''}
+              Publicado por: {post.nome || 'Usuário desconhecido'}
+              {post.sobrenome ? ` ${post.sobrenome}` : ''}
             </small>
+
             <Link to={`/asclerispo/post/${post.id}`}>
               Ver publicação
             </Link>

@@ -4,8 +4,22 @@ import { useLoaderData, Link } from "react-router-dom";
 export default function Post() {
     const post = useLoaderData();
 
+    function nomeTipo(tipo) {
+        switch (tipo) {
+            case 'questao':
+                return 'Questão';
+            case 'anuncio':
+                return 'Anúncio';
+            case 'comentario':
+            default:
+                return 'Comentário';
+        }
+    }
+
     return (
         <main>
+            <small>{nomeTipo(post.tipo)}</small>
+
             <h1>{post.titulo}</h1>
 
             <p>{post.conteudo}</p>
