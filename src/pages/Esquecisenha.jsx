@@ -102,7 +102,7 @@ function LoginContent() {
 
                 <div id="window">
                     
-                    <div id="title">
+                    <div id="title" style={{letterSpacing: "0px"}}>
                         ESQUECI MINHA SENHA
                     </div>
 

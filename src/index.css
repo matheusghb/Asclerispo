@@ -26,10 +26,12 @@ html, body, #root {
 }
 
 #root {
-    
-    overflow-y: auto;
     display: flex;
     flex-direction: column;
+}
+
+.display {
+    flex: 1;
 }
 
 .header {
@@ -39,7 +41,7 @@ html, body, #root {
     display: flex;
     align-items: center;
     color: var(--fundo);
-    height: 30px;
+    padding: 5px;
     padding-left: 70px;
     gap: 7px;
     box-shadow: 0px 0px 5px 1px var(--destaque-escuro-brilho) inset;
@@ -48,6 +50,11 @@ html, body, #root {
         font-size: 15px;
         font-family: Arial, Helvetica, sans-serif;
         font-weight: 400;
+    }
+
+    svg {
+        aspect-ratio: 1/1;
+        height: 20px;
     }
 
 }
@@ -106,10 +113,6 @@ html, body, #root {
 
     }
 
-}
-
-.display {
-    flex: 1;
 }
 
 #cadastro {
@@ -374,7 +377,7 @@ html, body, #root {
             flex: 1;
             margin-inline: 10%;
             border-inline: 3px solid var(--destaque-escuro);
-            padding: 2%;
+            padding: 20px;
             padding-inline: 0%;
             box-shadow: 0px 0px 6px 3px var(--destaque-claro) inset, 0px 0px 5px 3px var(--destaque-escuro);
 
@@ -404,7 +407,6 @@ html, body, #root {
                 text-shadow: 0px 3px 4px var(--destaque-escuro-brilho);
                 text-align: center;
                 margin-bottom: auto;
-                margin-top: 5%;
 
             }
 
@@ -420,7 +422,6 @@ html, body, #root {
                     padding-right: 5%;
                     border-left: 7px solid var(--fundo);
                     filter: drop-shadow(0px 3px 3px var(--destaque-escuro));
-                    margin-bottom: 30%;
 
                     label {
 
