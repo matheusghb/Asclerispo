@@ -7,6 +7,7 @@ import { usuario } from '../context/AutenticacaoContext';
 export default function Criarpost() {
     const [titulo, setTitulo] = useState('');
     const [conteudo, setConteudo] = useState('');
+    const [tipo, setTipo] = useState('comentario');
     const [erro, setErro] = useState('');
     const [enviando, setEnviando] = useState(false);
 
@@ -31,11 +32,12 @@ export default function Criarpost() {
 
             await withDatabase(async (db) => {
                 await db.sql`
-                    INSERT INTO Post (titulo, conteudo, userId)
+                    INSERT INTO Post (titulo, conteudo, userId, tipo)
                     VALUES (
                         ${titulo.trim()},
                         ${conteudo.trim()},
-                        ${user.id}
+                        ${user.id},
+                        ${tipo}
                     );
                 `;
             });
@@ -55,6 +57,20 @@ export default function Criarpost() {
             <h1>Criar publicação</h1>
 
             {erro && <p>{erro}</p>}
+
+            <div>
+                <label htmlFor="tipo">Tipo de publicação</label>
+
+                <select
+                    id="tipo"
+                    value={tipo}
+                    onChange={(e) => setTipo(e.target.value)}
+                >
+                    <option value="comentario">Comentário</option>
+                    <option value="questao">Questão</option>
+                    <option value="anuncio">Anúncio</option>
+                </select>
+            </div>
 
             <div>
                 <label htmlFor="titulo">Título</label>
