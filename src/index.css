@@ -2,13 +2,14 @@
 
     --fundo: #FCF7F8;
     --texto: #252627;
-    --destaque-escuro: #1A3967;
+    --destaque-escuro: #193c72;
     --destaque-escuro-brilho: #385F9A;
     --destaque-claro: #bfddf4;
     --destaque-claro-sombra: #4d88b5;
     --destaque-nitido: #AE0311;
     --dark-gradient: linear-gradient(to bottom, var(--destaque-escuro-brilho) 40%, var(--destaque-escuro) 100%);
     --bright-gradient: linear-gradient(to bottom, var(--destaque-claro) 0%, var(--destaque-claro-sombra) 100%);
+    --dark-circle-gradient: radial-gradient(circle, var(--destaque-escuro-brilho) 40%, var(--destaque-escuro) 100%);
 
 }
 
@@ -33,7 +34,7 @@ html, body, #root {
 
 .header {
     
-    border-bottom: 3px solid var(--destaque-escuro);
+    border-bottom: 2px solid var(--destaque-escuro);
     background: var(--dark-gradient);
     display: flex;
     align-items: center;
@@ -41,12 +42,68 @@ html, body, #root {
     height: 30px;
     padding-left: 70px;
     gap: 7px;
-    box-shadow: 0px 0px 5px 1px var(--destaque-escuro) inset;
+    box-shadow: 0px 0px 5px 1px var(--destaque-escuro-brilho) inset;
 
     h1 {
         font-size: 15px;
         font-family: Arial, Helvetica, sans-serif;
         font-weight: 400;
+    }
+
+}
+
+#userheader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bright-gradient);
+    height: 30px;
+    border-bottom: 2px solid var(--destaque-escuro);
+
+    #buttonarray {
+        height: 100%;
+        width: 100%;
+
+        button {
+            height: 100%;
+            background: var(--dark-gradient);
+            box-shadow: 0px 0px 3px 2px var(--destaque-escuro-brilho) inset;
+            color: white;
+            border: none;
+            border-left: 1px solid var(--destaque-escuro);
+            padding-inline: 2%;
+            cursor: pointer;
+        }
+        button:last-of-type {
+            border-right: 1px solid var(--destaque-escuro)
+        }
+    }
+
+    #search {
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        width: 80%;
+        margin-left: auto;
+        background: var(--dark-circle-gradient);
+        margin-right: .1%;
+        padding-right: .5%;
+        box-shadow: 0px 0px 7px 2px var(--destaque-escuro) inset;
+        color: white;
+
+        input {
+            padding-inline: 2%;
+            color: white;
+            background: none;
+            border: none;
+            width: 100%;
+            border-radius: 0px;
+        }
+
+        input:focus {
+            outline: none;
+        }
+
     }
 
 }
