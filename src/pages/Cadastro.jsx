@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import GrandeTitulo from "../components/grandetitulo"
 import { useBanco } from '../components/banco'
+import { Eye, EyeClosed } from 'lucide-react'
 
 export default function Cadastro() {
 
@@ -20,6 +21,9 @@ export default function Cadastro() {
     const [imunidade, setImunidade] = useState(0)
 
     const [erros,setErros] = useState([])
+
+    const [showPassword, setShowPassword] = useState(false)
+    const [showConfirm, setShowConfirm] = useState(false)
 
     const { withDatabase } = useBanco()
 
@@ -92,25 +96,25 @@ export default function Cadastro() {
                     </div>
 
                     <div className="field">
-                        <label htmlFor="senha">Senha *</label>
-                        <input type="text" name="senha" id="senha" placeholder='Ex: S3nh4F0rt3' required onChange={(e)=>{setSenha(e.target.value)}}/>
+                        <label htmlFor="senha">Senha * <button onClick={()=> {setShowPassword(!showPassword)}}>{(showPassword) ? <Eye/> : <EyeClosed/>}</button></label>
+                        <input type={(!showPassword) ? "password" : "text"} name="senha" id="senha" placeholder='Ex: S3nh4F0rt3' required onChange={(e)=>{setSenha(e.target.value)}}/>
                     </div>
 
                     <div className="field">
-                        <label htmlFor="confirmar">Confirmar senha *</label>
-                        <input type="password" name="confirmar" id="confirmar" placeholder='Reescreva aqui o que escreveu acima.' onChange={(e)=>{setConfirmar(e.target.value)}}/>
+                        <label htmlFor="confirmar">Confirmar senha * <button onClick={()=> {setShowConfirm(!showConfirm)}}>{(showConfirm) ? <Eye/> : <EyeClosed/>}</button></label>
+                        <input type={(!showConfirm) ? "password" : "text"} name="confirmar" id="confirmar" placeholder='Reescreva aqui o que escreveu acima.' onChange={(e)=>{setConfirmar(e.target.value)}}/>
                     </div>
 
                     <hr />
 
                     <div className="field">
                         <label htmlFor="nome">Nome *</label>
-                        <input type="text" placeholder="Ex: Marcelo" name="nome" id="nome" onChange={(e)=>{setNome(e.target.value)}}/>
+                        <input type="text" placeholder="Ex: Marcelo" name="nome" maxLength={100} id="nome" onChange={(e)=>{setNome(e.target.value)}}/>
                     </div>
 
                     <div className="field">
                         <label htmlFor="sobrenome">Sobrenome </label>
-                        <input type="text" placeholder="Ex: Silva" name="sobrenome" id="sobrenome" onChange={(e)=>{setSobrenome(e.target.value)}}/>
+                        <input type="text" placeholder="Ex: Silva" maxLength={100} name="sobrenome" id="sobrenome" onChange={(e)=>{setSobrenome(e.target.value)}}/>
                     </div>
 
                     <div className="field">
@@ -125,7 +129,7 @@ export default function Cadastro() {
                         </div>
                         <hr />
                         <div className="slider">
-                            <label htmlFor="idade">Idade: {["N/A","<10","11-18","19-30","31-50","+51"][idade]}</label>
+                            <label htmlFor="idade">Idade: {["N/A","<10 anos","11-18 anos","19-30 anos","31-50 anos","+51 anos"][idade]}</label>
                             <input type="range" name="idade" id="idade" step={1} min={0} max={5} onChange={(e)=>{setIdade(e.target.value)}}/>
                         </div>
                         <div className="slider">
@@ -136,11 +140,6 @@ export default function Cadastro() {
                             <label htmlFor="imunidade">Imunidade: {["N/A","Fragilizada","Fraca","Mediana","Resistente","Forte"][imunidade]}</label>
                             <input type="range" name="imunidade" id="imunidade" step="1" min={0} max={5} onChange={(e)=>{setImunidade(e.target.value)}}/>
                         </div>
-                    </div>
-
-                    <div className="field" id='check'>
-                        <label htmlFor="admin">Admin?</label>
-                        <input type="checkbox" name="admin" id="admin" onChange={(e)=>(setAdmin(!(admin)))} />
                     </div>
 
                     <button onClick={()=>{checklog()}}>ENVIAR</button>
