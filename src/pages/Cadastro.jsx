@@ -50,8 +50,6 @@ export default function Cadastro() {
             return account
         })
 
-        console.log(isUsed.length > 0)
-
         if (isUsed.length > 0) {
             erros.push("O E-mail inserido já existe no banco.")
         }
@@ -63,7 +61,7 @@ export default function Cadastro() {
                 await db.sql(`INSERT INTO User (email, senha, nome, sobrenome, biografia, idade, atividade, imunidade, admin) VALUES ("${email}","${senha}","${nome}","${sobrenome}","${biografia}",${idade},${atividade},${imunidade},${admin})`)
             })
 
-            useNavigate("/")
+            setErros("Envio feito.")
 
         }
     }

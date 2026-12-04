@@ -102,7 +102,7 @@ export default function Criarpost() {
                         />
                     </div>
 
-                <button onClick={publicar} disabled={enviando}>
+                <button onClick={()=>{publicar()}} disabled={enviando}>
                     {enviando ? 'Publicando...' : 'Publicar'}
                 </button>
 
