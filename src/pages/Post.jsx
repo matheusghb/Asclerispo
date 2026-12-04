@@ -58,7 +58,6 @@ export default function Post() {
                 `)
             })
             setCommStats("Comentário enviado com sucesso.")
-            window.location.reload()
         } catch (error) {
             console.error("Um erro ocorreu: ",error)
             setCommStats("Um erro ocorreu durante o envio do comentário.")
