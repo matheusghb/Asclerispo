@@ -67,7 +67,11 @@ export const router = createBrowserRouter([
                                          SELECT
                                            Post.*,
                                            User.nome,
-                                           User.sobrenome
+                                           User.sobrenome,
+                                           User.idade,
+                                           User.atividade,
+                                           User.imunidade,
+                                           User.admin
                                          FROM Post
                                          LEFT JOIN User ON Post.userId = User.id
                                          WHERE Post.id = ${params.postId};

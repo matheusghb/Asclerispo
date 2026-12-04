@@ -968,3 +968,237 @@ html, body, #root {
     }
 
 }
+
+#post {
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    #back {
+        display: flex;
+        flex-direction: column;
+        width: fit-content;
+        background: var(--dark-circle-gradient);
+        color: white;
+        padding: 3px;
+        border-radius: 5px;
+        margin-left: 4px;
+        margin-top: 4px;
+    }
+
+    .content {
+        display: flex;
+        
+        .post {
+
+            flex: 1;
+            margin-inline: 20px;
+            border: 3px solid var(--destaque-escuro);
+            border-radius: 10px;
+            overflow: hidden;
+
+            .title {
+                display: flex;
+                align-items: center;
+                background: var(--dark-gradient);
+                color: white;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 25px;
+                padding: .5%;
+                padding-inline: .9%;
+                gap: 8px;
+                font-weight: 600;
+
+                u {
+                    text-transform: capitalize;
+                }
+
+                #verificado {
+                    background-color: var(--destaque-nitido);
+                    font-size: 14px;
+                    padding: 5px;
+                    border-radius: 5px;
+                    margin-left: auto;
+                }
+
+            }
+
+            .posttext {
+                padding: 2%;
+                padding-inline: 3%;
+                min-height: 300px;
+                font-family: Arial, Helvetica, sans-serif;
+
+                #posttext {
+                    margin-top: 20px;
+                }
+
+                #posttitle {
+
+                    border-bottom: 3px solid var(--destaque-nitido);
+                    width: 70%;
+                    line-break: anywhere;
+                    
+                }
+            }
+
+            .tags {
+                border-top: 3px solid var(--destaque-escuro);
+                display: flex;
+                flex-wrap: wrap;
+                background: var(--bright-gradient);
+                padding: .7%;
+                color: var(--destaque-escuro);
+                font-family: Arial, Helvetica, sans-serif;
+                font-weight: 600;
+            }
+
+        }
+        .info {
+
+            width: 23%;
+            height: fit-content;
+            border: 3px solid var(--destaque-nitido);
+            border-radius: 10px 0px 0px 10px;
+            border-right: none;
+            padding: 13px;
+            padding-right: 0px;
+            padding-left: 13px;
+
+            .infovalue {
+                display: flex;
+                border-bottom: 2px solid var(--destaque-nitido);
+                justify-content: space-between;
+                padding-right: 10px;
+
+                h1 {
+                    color: var(--destaque-nitido);
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 23px;
+                    text-shadow: 0px 1px 2px var(--destaque-nitido);
+                }
+
+                .blockarray {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+
+                    div {
+                        background-color: var(--destaque-nitido);
+                        height: 17px;
+                        aspect-ratio: 1/1;
+                        border-radius: 5px;
+                    }
+                
+                    .notactive {
+                        opacity: .25;
+                    }
+                
+                }
+
+            }
+
+        }
+
+    }
+
+    #stats {
+        background-color: var(--destaque-nitido);
+        width: fit-content;
+        color: white;
+        padding: .5%;
+        padding-inline: 2%;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 600;
+        margin-inline: auto;
+
+    }
+
+    .commdiv {
+
+        display: flex;
+        gap: 20px;
+        padding-inline: 3%;
+
+        #commbutton {
+            border: none;
+            padding: .8%;
+            background: var(--dark-circle-gradient);
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 600;
+            border: 2px solid var(--destaque-escuro);
+            border-radius: 5px;
+        }
+    
+        input {
+            padding: .8%;
+            width: 100%;
+            border: none;
+            outline: 2px solid var(--destaque-escuro);
+            border-radius: 5px;
+        }
+
+    }
+
+    .commnumber {
+
+        border: 3px solid var(--destaque-nitido);
+        border-left: none;
+        border-radius: 0px 10px 10px 0px;
+        padding: 1%;
+        width: fit-content;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--destaque-nitido);
+        font-weight: 600;
+
+    }
+
+    .comms {
+
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        margin-bottom: 20px;
+
+        .comm {
+            .commtitle {
+                display: flex;
+                align-items: center;
+                background: var(--bright-gradient);
+                width: fit-content;
+                padding: .3%;
+                padding-right: 4%;
+                padding-left: 1%;
+                font-size: 30px;
+                border-radius: 0px 10px 10px 0px;
+                border: 2px solid var(--destaque-escuro);
+                border-left: none;
+                gap: 20px;
+                font-family: Arial, Helvetica, sans-serif;
+
+                #verificado {
+                    background: var(--destaque-nitido);
+                    font-size: 20px;
+                    padding: 3px;
+                    padding-inline: 12px;
+                    color: white;
+                    font-family: Arial, Helvetica, sans-serif;
+                    border-radius: 10px;
+                }
+
+            }
+
+            .commtext {
+                margin-top: 10px;
+                margin-left: 20px;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+
+        }
+
+    }
+
+
+}
