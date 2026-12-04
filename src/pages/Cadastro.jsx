@@ -10,6 +10,8 @@ export default function Cadastro() {
     const [sobrenome, setSobrenome] = useState('')
     const [biografia, setBiografia] = useState('')
 
+    const [admin,setAdmin] = useState(false)
+
     const [email, setEmail] = useState('')
     const [senha, setSenha] = useState('')
     const [confirmar, setConfirmar] = useState('')
@@ -58,7 +60,7 @@ export default function Cadastro() {
 
         if (erros.length == 0) {
             await withDatabase( async (db) => {
-                await db.sql(`INSERT INTO User (email, senha, nome, sobrenome, biografia, idade, atividade, imunidade, admin) VALUES ("${email}","${senha}","${nome}","${sobrenome}","${biografia}",${idade},${atividade},${imunidade},"false")`)
+                await db.sql(`INSERT INTO User (email, senha, nome, sobrenome, biografia, idade, atividade, imunidade, admin) VALUES ("${email}","${senha}","${nome}","${sobrenome}","${biografia}",${idade},${atividade},${imunidade},${admin})`)
             })
 
             useNavigate("/")
@@ -116,8 +118,8 @@ export default function Cadastro() {
                     </div>
 
                     <div className="field">
-                        <label htmlFor="biografia">Biografia </label>
-                        <input type='textarea' name="biografia" maxLength={200} placeholder='Descreva sua condição atual brevemente.' id="biografia" onChange={(e)=>{setBiografia(e.target.value)}} />
+                        <label htmlFor="biografia">biografia </label>
+                        <input type="text" name="biografia" placeholder='Descreva sua condição atual brevemente.' id="biografia" onChange={(e)=>{setBiografia(e.target.value)}} />
                     </div>
 
                     <div id="sliders">
