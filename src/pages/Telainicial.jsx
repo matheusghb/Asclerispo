@@ -15,6 +15,20 @@ function Telainicial() {
           return await db.sql`
             SELECT
               Post.*,
+              (
+                SELECT COUNT(*)
+                FROM Comentario
+                WHERE Comentario.postId = Post.id
+              ) AS qntCom,
+              (
+                SELECT Comentario.comTexto
+                FROM Comentario
+                INNER JOIN User AS autorResposta
+                  ON autorResposta.id = Comentario.criaCom
+                WHERE Comentario.postId = Post.id
+                  AND autorResposta.admin = 1
+                ORDER BY Comentario.id DESC
+              ) AS comVerificado,
               User.nome,
               User.sobrenome
             FROM Post
@@ -35,25 +49,9 @@ function Telainicial() {
     buscarPosts();
   }, []);
 
-  function nomeTipo(tipo) {
-    switch (tipo) {
-      case 'questao':
-        return 'Questão';
-      case 'anuncio':
-        return 'Anúncio';
-      case 'comentario':
-      default:
-        return 'Comentário';
-    }
-  }
-
   return (
-    <main>
-      <h1>Publicações</h1>
-
-      <Link to="/asclerispo/criarpost">
-        Criar publicação
-      </Link>
+    <main id='telaInicial'>
+      <h2>Publicações</h2>
 
       {carregando && <p>Carregando publicações...</p>}
 
@@ -64,24 +62,38 @@ function Telainicial() {
       )}
 
       <section>
+        <div id="postHeader">
+          <div id="as">
+          <a class="choice">Recentes</a>
+          <a class="choice">esta semana</a>
+          <a class="choice">este mês</a>
+          <a class="choice" id="userPosts">suas postagens</a>
+          </div>
         {posts.map((post) => (
-          <article key={post.id}>
-            <small>{nomeTipo(post.tipo)}</small>
+          <Link
+            key={post.id}
+            to={`/asclerispo/post/${post.id}`}
+            className="postLink"
+          >
+          <article className="posts">
 
-            <h2>{post.titulo}</h2>
+            <div id="titulo"> <h2>{post.nome} {post.sobrenome} perguntou "{post.titulo}"</h2></div>
 
-            <p>{post.conteudo}</p>
+            <div id="conteudo">"{post.conteudo}"</div>
 
-            <small>
-              Publicado por: {post.nome || 'Usuário desconhecido'}
-              {post.sobrenome ? ` ${post.sobrenome}` : ''}
-            </small>
-
-            <Link to={`/asclerispo/post/${post.id}`}>
-              Ver publicação
-            </Link>
+            <div id="verCom">
+              {post.comVerificado && (
+                <p><b>verificado:</b> "{post.comVerificado}"</p>
+              )}
+            </div>
+            <div id="info">
+              <div id="qntCom">{post.qntCom} Respostas</div>
+              <div id="tags">{post.tags}</div>
+            </div>
           </article>
+          </Link>
         ))}
+        </div>
       </section>
     </main>
   );

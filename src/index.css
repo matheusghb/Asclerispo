@@ -23,6 +23,7 @@
 
 html, body, #root {
     height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 #root {
@@ -114,6 +115,84 @@ html, body, #root {
     }
 
 }
+
+#telaInicial {
+
+    .postLink {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    #postHeader{
+        display: flex;
+        flex-direction: column;
+        border: 3px solid var(--destaque-claro-sombra);
+        margin: 10px;
+        border-radius: 10px;
+        max-width: 75%;
+
+        #as{
+            background: var(--bright-gradient);
+            padding: 15px; 
+
+            .choice{
+                margin: 10px;
+                font-weight: bold;
+                color: var(--destaque-escuro);
+                text-decoration: underline;
+                
+            }
+            }
+
+        }
+    
+    .posts{
+        display: flex;
+        flex-direction: column;
+        background-color: var(--fundo);
+        border: 3px solid var(--destaque-escuro);
+        border-radius: 10px;
+        margin: 15px;
+
+        #titulo{
+            color: var(--fundo);
+            background: var(--dark-gradient);
+            padding: 10px;
+            }
+        #conteudo{
+            font-style: italic;
+            margin: 10px;
+            }
+        #verCom{
+            color: var(--destaque-nitido);
+            font-style: italic;
+            margin: 10px;
+            text-align: end;
+        }
+        #postLink{
+            text-decoration: none;
+            margin: 5px;
+        }
+        #info{
+            border-top: 3px solid var(--destaque-escuro);
+            display: flex;
+            flex-direction: column;        
+        #tags{
+            color: var(--destaque-nitido);
+            margin: 5px;
+        }
+        #qntCom{
+            color: var(--destaque-claro-sombra);
+            margin: 5px;
+            text-align: end;        
+    }
+    }
+
+    }
+}
+
+
 
 #cadastro {
     background: var(--bright-gradient);
@@ -274,6 +353,148 @@ html, body, #root {
         margin: 2%;
         margin-inline: auto;
     }
+}
+
+#Perfil {
+    font-family: Arial, Helvetica, sans-serif;
+        #postsHeader{
+            background: var(--dark-gradient);
+            border: 3px solid var(--destaque-escuro-brilho);
+            padding: 10px;
+            color: #ffffff;
+            text-align: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .info {
+
+            width: 23%;
+            height: fit-content;
+            border: 3px solid var(--destaque-nitido);
+            border-radius: 10px;
+            padding: 13px;
+            padding-right: 0px;
+            padding-left: 13px;
+
+            .infovalue {
+                display: flex;
+                border-bottom: 2px solid var(--destaque-nitido);
+                justify-content: space-between;
+                padding-right: 10px;
+
+                h1 {
+                    color: var(--destaque-nitido);
+                    font-family: Arial, Helvetica, sans-serif;
+                    font-size: 23px;
+                    text-shadow: 0px 1px 2px var(--destaque-nitido);
+                }
+
+                .blockarray {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+
+                    div {
+                        background-color: var(--destaque-nitido);
+                        height: 17px;
+                        aspect-ratio: 1/1;
+                        border-radius: 5px;
+                    }
+                
+                    .notactive {
+                        opacity: .25;
+                    }
+                
+                }
+
+            }
+
+        }
+        .userPosts{
+
+            display: flex;
+            flex-direction: column;
+            justify-self: center;
+            align-content: center;
+            justify-content: center;
+            max-width: 500px;
+            margin:50px;
+            margin-left: 30%;
+            .postInfo{
+                background-color: var(--fundo);
+                border: 3px solid var(--destaque-nitido);
+                border-radius: 0px 0px 10px 10px;
+                color: var(--destaque-nitido);
+                font-weight: bold;
+                justify-content: center;
+                #qntCom{
+                    text-align: end;          
+                    margin-right: 10px;          
+                }
+                #comVer{
+                     margin: 10px;
+                }
+                #postLink{
+                    margin: 10px;
+                    color: var(--destaque-nitido);
+                }
+            }
+            .postTCont{
+            background: var(--bright-gradient);
+            border: 3px solid var(--destaque-escuro-brilho);
+            border-radius: 10px 10px 0px 0px;
+            padding: 10px;
+
+            #postTitle{
+                color: var(--destaque-escuro);
+                margin-left: 40px;
+                font-size: xx-large;
+                font-weight: bold;
+            }
+        }
+
+        }
+    #perfilBg{
+    margin: 0px;
+    padding: 15px;
+    background-color: var(--destaque-escuro);
+    #perfilContainer{
+        margin:10px;
+        background-color: var(--fundo);
+        border: 3px solid var(--destaque-nitido);
+        border-radius: 10px;
+        #perfilConteudo{
+            margin: 15px;
+
+            #nome{
+                color: var(--destaque-nitido);
+            }
+            #barra{
+                background-color:var(--destaque-nitido);
+                padding: 3px;
+                margin-top: 15px;
+                margin-bottom: 15px;
+            }
+            #userInfo{
+                display: flex;
+                flex-direction: row;
+                color: var(--destaque-nitido);
+                font-weight: bold;
+                .info{
+                    margin: 5px;
+                }
+
+            }
+            #userBio{
+                color: var(--destaque-nitido);
+                text-align: end;
+                font-weight: bold;
+            }
+        }
+    }
+}
+
 }
 
 .grandetitulo {
