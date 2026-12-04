@@ -76,6 +76,8 @@ Para executar o projeto, é necessário possuir:
 
 ### Executando o projeto
 
+## Localmente:
+
 1. Clone o repositório:
 
    ```bash
@@ -111,6 +113,11 @@ Para executar o projeto, é necessário possuir:
    ```
 
 A aplicação estará disponível para utilização no ambiente de desenvolvimento.
+
+## Remotamente:
+
+1. Apenas entre no nosso deploy do [Netlify](https://asclerispo.netlify.app/)!
+
 
 ---
 
