@@ -43,6 +43,7 @@ export default function Post() {
 
         if (commtext.trim() === "") {
             setCommStats("Preencha o comentário com valores válidos.")
+            return
         }
 
         try {
@@ -136,9 +137,11 @@ export default function Post() {
                     {renderInfo()}
                 </div>
             </div>
-            {commStats && <p>{commStats}</p>}
-            <button id="commbutton" onClick={() => {setCommenting(!commenting)}}>Comentar</button>
-            {renderCommInput()}
+            {commStats && <p id="stats">{commStats}</p>}
+            <div className="commdiv">
+                <button id="commbutton" onClick={() => {setCommenting(!commenting)}}>Comentar</button>
+                {renderCommInput()}                
+            </div>
             <div className="commnumber">{comm.length} comentários</div>
             <div className="comms">
                 {comm.map((comm,index) => {
@@ -152,7 +155,7 @@ export default function Post() {
                     return(
                         <div className="comm" key={index}>
                             <div className="commtitle">
-                                <User/> {comm.nome} {comm.sobrenome} {renderVerificado()}
+                                <User size={"35px"}/> {comm.nome} {comm.sobrenome} {renderVerificado()}
                             </div>
                             <div className="commtext">
                                 {comm.comTexto}
